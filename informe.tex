@@ -1,0 +1,441 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  spanish,
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Taller evaluado: una pregunta a la ELSOC},
+  pdfauthor={Bastián Abasolo Hernández y Braulio Díaz Venegas},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Taller evaluado: una pregunta a la ELSOC}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Opción 3 · Reproducibilidad y Comunicación de Resultados · UDP
+2026}
+\author{Bastián Abasolo Hernández y Braulio Díaz Venegas}
+\date{2026-11-30}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Tabla de contenidos}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\subsection{1. Contexto, problema y
+objetivo}\label{contexto-problema-y-objetivo}
+
+La Encuesta Longitudinal Social de Chile (ELSOC), del COES, sigue desde
+el año 2016 a las mismas personas para estudiar cómo cambian sus
+actitudes y su vida social. Este informe usa la ola de 2018 y se
+pregunta si hombres y mujeres difieren en su confianza en los partidos
+políticos. El objetivo es describir si el porcentaje de personas que
+declara no tener ``nada'' de confianza en los partidos es distinto entre
+hombres y mujeres.
+
+\subsection{2. Por qué importa que sea
+reproducible}\label{por-quuxe9-importa-que-sea-reproducible}
+
+El informe es reproducible porque todo el análisis está escrito en
+código dentro de informe.qmd: con los mismos datos y el mismo código,
+otra persona obtiene los mismos números. renv.lock fija las versiones de
+R y de los paquetes. Para replicarlo con datos nuevos bastaría cambiar
+la ola y la variable. Usamos prácticas de ciencia abierta: datos
+públicos, código documentado, un README con instrucciones y el entorno
+descrito en DESCRIPTION y \_doc/entorno.txt.
+
+\subsection{3. Datos y preparación}\label{datos-y-preparaciuxf3n}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)     }\CommentTok{\# filtros y canalizaciones}
+\FunctionTok{library}\NormalTok{(ggplot2)   }\CommentTok{\# gráfico}
+\end{Highlighting}
+\end{Shaded}
+
+La base se bajó de GitHub y está en \texttt{\_data/}. Este bloque
+comprueba que sea el archivo original antes de leerlo.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{archivo }\OtherTok{\textless{}{-}} \StringTok{"\_data/elsoc\_long.RData"}
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{file.exists}\NormalTok{(archivo))                    }\CommentTok{\# ¿está donde debe estar?}
+  \FunctionTok{stop}\NormalTok{(}\StringTok{"No encuentro "}\NormalTok{, archivo, }\StringTok{". Baje la base y guárdela en la carpeta \_data (paso 3)."}\NormalTok{)}
+\ControlFlowTok{if}\NormalTok{ (tools}\SpecialCharTok{::}\FunctionTok{md5sum}\NormalTok{(archivo) }\SpecialCharTok{!=} \StringTok{"780cc68dbbd75336d7600015c166f565"}\NormalTok{)   }\CommentTok{\# ¿es el archivo original?}
+  \FunctionTok{stop}\NormalTok{(}\StringTok{"El archivo de \_data no es la base original. Bórrelo y bájelo de nuevo (paso 3)."}\NormalTok{)}
+\FunctionTok{load}\NormalTok{(archivo)                                 }\CommentTok{\# crea el objeto elsoc\_long}
+\NormalTok{elsoc }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(elsoc\_long)            }\CommentTok{\# tabla simple, sin la agrupación por persona}
+\end{Highlighting}
+\end{Shaded}
+
+La base tiene 7544 filas: 1886 personas entrevistadas en 4 olas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# INSTRUCCION = Complete cada espacio en blanco con los datos de SU opción (lámina «Las cinco opciones»)}
+\NormalTok{datos }\OtherTok{\textless{}{-}}\NormalTok{ elsoc }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(ola }\SpecialCharTok{==} \StringTok{"2018"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}                            \CommentTok{\# filtro: solo la ola asignada}
+  \FunctionTok{select}\NormalTok{(sexo, }\AttributeTok{respuesta =} \FunctionTok{all\_of}\NormalTok{(}\StringTok{"conf\_part"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}         \CommentTok{\# subconjunto: sexo y la variable asignada}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(respuesta)) }\SpecialCharTok{|\textgreater{}}                          \CommentTok{\# filtro: sin respuestas vacías}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{grupo =} \FunctionTok{if\_else}\NormalTok{(respuesta }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{"Nada"}\NormalTok{),    }\CommentTok{\# categorías que forman el primer grupo}
+                         \StringTok{"Sin confianza"}\NormalTok{,                      }\CommentTok{\# un nombre suyo para el primer grupo}
+                         \StringTok{"Con algún grado de confianza"}\NormalTok{))                     }\CommentTok{\# un nombre suyo para el resto}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{4. Resultados}\label{resultados}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tabla }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(datos}\SpecialCharTok{$}\NormalTok{sexo, datos}\SpecialCharTok{$}\NormalTok{grupo)                         }\CommentTok{\# 2 filas por 2 columnas}
+\FunctionTok{stopifnot}\NormalTok{(}\StringTok{"La tabla no es de 2 x 2: revise la ola, la variable y las categorías del bloque anterior"} \OtherTok{=}
+            \FunctionTok{identical}\NormalTok{(}\FunctionTok{dim}\NormalTok{(tabla), }\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{L, }\DecValTok{2}\NormalTok{L)) }\SpecialCharTok{\&\&} \FunctionTok{all}\NormalTok{(tabla }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{))}
+\NormalTok{porcentajes }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*} \FunctionTok{prop.table}\NormalTok{(tabla, }\AttributeTok{margin =} \DecValTok{1}\NormalTok{), }\DecValTok{1}\NormalTok{)    }\CommentTok{\# porcentaje dentro de cada sexo}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{as.data.frame.matrix}\NormalTok{(tabla), }\AttributeTok{caption =} \StringTok{"Número de personas"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Número de personas}\tabularnewline
+\toprule\noalign{}
+& Con algún grado de confianza & Sin confianza \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Con algún grado de confianza & Sin confianza \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Hombre & 282 & 417 \\
+Mujer & 413 & 753 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{as.data.frame.matrix}\NormalTok{(porcentajes), }\AttributeTok{caption =} \StringTok{"Porcentaje dentro de cada sexo"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Porcentaje dentro de cada sexo}\tabularnewline
+\toprule\noalign{}
+& Con algún grado de confianza & Sin confianza \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Con algún grado de confianza & Sin confianza \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Hombre & 40.3 & 59.7 \\
+Mujer & 35.4 & 64.6 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{write.csv}\NormalTok{(}\FunctionTok{as.data.frame.matrix}\NormalTok{(porcentajes), }\StringTok{"\_outputs/tabla.csv"}\NormalTok{)   }\CommentTok{\# la tabla queda guardada}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{resumen }\OtherTok{\textless{}{-}}\NormalTok{ datos }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{count}\NormalTok{(sexo, grupo) }\SpecialCharTok{|\textgreater{}}                                         \CommentTok{\# personas en cada casilla de la tabla}
+  \FunctionTok{group\_by}\NormalTok{(sexo) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{porcentaje =} \FunctionTok{round}\NormalTok{(}\DecValTok{100} \SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n), }\DecValTok{1}\NormalTok{))               }\CommentTok{\# porcentaje dentro de cada sexo}
+\CommentTok{\# INSTRUCCION = Escriba un título suyo para el gráfico}
+\NormalTok{grafico }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(resumen, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sexo, }\AttributeTok{y =}\NormalTok{ porcentaje, }\AttributeTok{fill =}\NormalTok{ grupo)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{position =} \StringTok{"dodge"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{paste}\NormalTok{(porcentaje, }\StringTok{"\%"}\NormalTok{)), }\AttributeTok{position =} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =} \FloatTok{0.9}\NormalTok{), }\AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#2a78d6"}\NormalTok{, }\StringTok{"\#eb6834"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{100}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Sin confianza en los partidos políticos según sexo, 2018"}\NormalTok{, }\AttributeTok{x =} \ConstantTok{NULL}\NormalTok{, }\AttributeTok{y =} \StringTok{"Porcentaje"}\NormalTok{, }\AttributeTok{fill =} \ConstantTok{NULL}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Fuente: ELSOC (COES)"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{13}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"top"}\NormalTok{)}
+\NormalTok{grafico}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{informe_files/figure-pdf/grafico-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggsave}\NormalTok{(}\StringTok{"\_figures/grafico.png"}\NormalTok{, grafico, }\AttributeTok{width =} \DecValTok{7}\NormalTok{, }\AttributeTok{height =} \FloatTok{4.5}\NormalTok{, }\AttributeTok{dpi =} \DecValTok{150}\NormalTok{)   }\CommentTok{\# el gráfico queda guardado}
+\end{Highlighting}
+\end{Shaded}
+
+Respondieron esta pregunta 1865 personas: 699 hombres y 1166 mujeres.
+
+En 2018, el 59,7 \% de los hombres y el 64,6 \% de las mujeres declaró
+no tener nada de confianza en los partidos políticos. La diferencia es
+de 4,9 puntos porcentuales, mayor entre las mujeres, pero en ambos sexos
+la desconfianza es alta, por lo que la brecha nos parece pequeña frente
+a lo que comparten. Como limitación, el análisis es meramente
+descriptivo: no usamos los ponderadores de la encuesta, no hicimos una
+prueba estadística y solo comparamos una ola, así que no podemos afirmar
+que la diferencia sea significativa en la población.
+
+\subsection{5. Entorno}\label{entorno}
+
+Para repetir este informe en otro computador: abrir
+\texttt{TallerELSOC.Rproj}, ejecutar \texttt{renv::restore()} y
+presionar \textbf{Render} en \texttt{informe.qmd}. Las versiones de los
+paquetes están en \texttt{renv.lock}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sessionInfo}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Spanish_Chile.utf8  LC_CTYPE=Spanish_Chile.utf8   
+[3] LC_MONETARY=Spanish_Chile.utf8 LC_NUMERIC=C                  
+[5] LC_TIME=Spanish_Chile.utf8    
+
+time zone: America/Santiago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices datasets  utils     methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.3 dplyr_1.2.1  
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3        cli_3.6.6          knitr_1.52         rlang_1.3.0       
+ [5] xfun_0.61          otel_0.2.0         generics_0.1.4     textshaping_1.0.5 
+ [9] S7_0.2.2           jsonlite_2.0.0     labeling_0.4.3     glue_1.8.1        
+[13] htmltools_0.5.9    ragg_1.5.2         scales_1.4.0       rmarkdown_2.32    
+[17] grid_4.6.1         evaluate_1.0.5     tibble_3.3.1       fastmap_1.2.0     
+[21] yaml_2.3.12        lifecycle_1.0.5    compiler_4.6.1     RColorBrewer_1.1-3
+[25] pkgconfig_2.0.3    rstudioapi_0.19.0  systemfonts_1.3.2  farver_2.1.2      
+[29] digest_0.6.39      R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     
+[33] magrittr_2.0.5     withr_3.0.3        tools_4.6.1        gtable_0.3.6      
+\end{verbatim}
+
+
+
+
+\end{document}

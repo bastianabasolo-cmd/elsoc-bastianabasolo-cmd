@@ -1,0 +1,101 @@
+---
+title: "Taller evaluado: una pregunta a la ELSOC"
+subtitle: "Opción 3 · Reproducibilidad y Comunicación de Resultados · UDP 2026"
+author: "Bastián Abasolo Hernández y Braulio Díaz Venegas"
+date: today
+lang: es
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+## 1. Contexto, problema y objetivo
+
+La Encuesta Longitudinal Social de Chile (ELSOC), del COES, sigue desde el año 2016 a las mismas personas para estudiar cómo cambian sus actitudes y su vida social. Este informe usa la ola de 2018 y se pregunta si hombres y mujeres difieren en su confianza en los partidos políticos. El objetivo es describir si el porcentaje de personas que declara no tener "nada" de confianza en los partidos es distinto entre hombres y mujeres.
+
+## 2. Por qué importa que sea reproducible
+
+El informe es reproducible porque todo el análisis está escrito en código dentro de informe.qmd: con los mismos datos y el mismo código, otra persona obtiene los mismos números. renv.lock fija las versiones de R y de los paquetes. Para replicarlo con datos nuevos bastaría cambiar la ola y la variable. Usamos prácticas de ciencia abierta: datos públicos, código documentado, un README con instrucciones y el entorno descrito en DESCRIPTION y _doc/entorno.txt.
+
+## 3. Datos y preparación
+
+```{r}
+#| label: paquetes
+#| message: false
+library(dplyr)     # filtros y canalizaciones
+library(ggplot2)   # gráfico
+```
+
+La base se bajó de GitHub y está en `_data/`. Este bloque comprueba que sea el archivo original antes de leerlo.
+
+```{r}
+#| label: datos
+archivo <- "_data/elsoc_long.RData"
+if (!file.exists(archivo))                    # ¿está donde debe estar?
+  stop("No encuentro ", archivo, ". Baje la base y guárdela en la carpeta _data (paso 3).")
+if (tools::md5sum(archivo) != "780cc68dbbd75336d7600015c166f565")   # ¿es el archivo original?
+  stop("El archivo de _data no es la base original. Bórrelo y bájelo de nuevo (paso 3).")
+load(archivo)                                 # crea el objeto elsoc_long
+elsoc <- as.data.frame(elsoc_long)            # tabla simple, sin la agrupación por persona
+```
+
+La base tiene `r nrow(elsoc)` filas: `r length(unique(elsoc$idencuesta))` personas entrevistadas en `r nlevels(elsoc$ola)` olas.
+
+```{r}
+#| label: preparar
+# INSTRUCCION = Complete cada espacio en blanco con los datos de SU opción (lámina «Las cinco opciones»)
+datos <- elsoc |>
+  filter(ola == "2018") |>                            # filtro: solo la ola asignada
+  select(sexo, respuesta = all_of("conf_part")) |>         # subconjunto: sexo y la variable asignada
+  filter(!is.na(respuesta)) |>                          # filtro: sin respuestas vacías
+  mutate(grupo = if_else(respuesta %in% c("Nada"),    # categorías que forman el primer grupo
+                         "Sin confianza",                      # un nombre suyo para el primer grupo
+                         "Con algún grado de confianza"))                     # un nombre suyo para el resto
+```
+
+## 4. Resultados
+
+```{r}
+#| label: tabla
+tabla <- table(datos$sexo, datos$grupo)                         # 2 filas por 2 columnas
+stopifnot("La tabla no es de 2 x 2: revise la ola, la variable y las categorías del bloque anterior" =
+            identical(dim(tabla), c(2L, 2L)) && all(tabla > 0))
+porcentajes <- round(100 * prop.table(tabla, margin = 1), 1)    # porcentaje dentro de cada sexo
+knitr::kable(as.data.frame.matrix(tabla), caption = "Número de personas")
+knitr::kable(as.data.frame.matrix(porcentajes), caption = "Porcentaje dentro de cada sexo")
+write.csv(as.data.frame.matrix(porcentajes), "_outputs/tabla.csv")   # la tabla queda guardada
+```
+
+```{r}
+#| label: grafico
+#| fig-alt: "Gráfico de barras: porcentaje de cada grupo de respuesta entre hombres y entre mujeres."
+resumen <- datos |>
+  count(sexo, grupo) |>                                         # personas en cada casilla de la tabla
+  group_by(sexo) |>
+  mutate(porcentaje = round(100 * n / sum(n), 1))               # porcentaje dentro de cada sexo
+# INSTRUCCION = Escriba un título suyo para el gráfico
+grafico <- ggplot(resumen, aes(x = sexo, y = porcentaje, fill = grupo)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = paste(porcentaje, "%")), position = position_dodge(width = 0.9), vjust = -0.6) +
+  scale_fill_manual(values = c("#2a78d6", "#eb6834")) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(title = "Sin confianza en los partidos políticos según sexo, 2018", x = NULL, y = "Porcentaje", fill = NULL, caption = "Fuente: ELSOC (COES)") +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
+grafico
+ggsave("_figures/grafico.png", grafico, width = 7, height = 4.5, dpi = 150)   # el gráfico queda guardado
+```
+
+Respondieron esta pregunta `r nrow(datos)` personas: `r sum(datos$sexo == "Hombre")` hombres y `r sum(datos$sexo == "Mujer")` mujeres.
+
+En 2018, el 59,7 % de los hombres y el 64,6 % de las mujeres declaró no tener nada de confianza en los partidos políticos. La diferencia es de 4,9 puntos porcentuales, mayor entre las mujeres, pero en ambos sexos la desconfianza es alta, por lo que la brecha nos parece pequeña frente a lo que comparten. Como limitación, el análisis es meramente descriptivo: no usamos los ponderadores de la encuesta, no hicimos una prueba estadística y solo comparamos una ola, así que no podemos afirmar que la diferencia sea significativa en la población.
+
+## 5. Entorno
+
+Para repetir este informe en otro computador: abrir `TallerELSOC.Rproj`, ejecutar `renv::restore()` y presionar **Render** en `informe.qmd`. Las versiones de los paquetes están en `renv.lock`.
+
+```{r}
+#| label: sesion
+sessionInfo()
+```
