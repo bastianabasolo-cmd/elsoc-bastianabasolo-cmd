@@ -99,3 +99,6 @@ Para repetir este informe en otro computador: abrir `TallerELSOC.Rproj`, ejecuta
 #| label: sesion
 sessionInfo()
 ```
+## 6. Repetido en otro computador
+
+ESCRIBA AQUÍ (3 a 5 líneas): El informe fue repetido por Braulio Díaz, en qué sistema operativo RStudio con qué versión de R 4.5.1 , se obtuvierion los mismos porcentajes que la página publicada y se consiguió haciendo los pasos de clonar un repositorio de GitHub.
